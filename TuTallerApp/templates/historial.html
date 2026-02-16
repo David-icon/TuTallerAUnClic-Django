@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Historial de Reparaciones{% endblock %}
+
+{% block extra_css %}
+<<<<<<< HEAD
+<style>
+    .mis-citas-container {
+        max-width: 900px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .header-citas {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .header-citas h2 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 600;
+    }
+
+    .header-citas p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+
+    /* LISTA */
+    .historial-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .historial-item {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .historial-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .historial-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .historial-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .historial-fecha,
+    .historial-taller {
+        font-size: 1.1rem;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .historial-descripcion {
+        color: #666;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        padding-left: 5px;
+    }
+
+    /* BOTONES */
+    .historial-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-editar,
+    .btn-eliminar,
+    .btn-agregar {
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+
+    .btn-editar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-editar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-eliminar {
+        background: #e0e0e0;
+        color: #666;
+    }
+
+    .btn-eliminar:hover {
+        background: #ff5252;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .btn-agregar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        margin-bottom: 25px;
+        padding: 12px 25px;
+        border-radius: 50px;
+    }
+
+    .btn-agregar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    /* EMPTY STATE */
+    .historial-empty {
+        text-align: center;
+        padding: 80px 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        color: #999;
+        font-size: 1.3rem;
+    }
+
+    @media (max-width: 768px) {
+        .historial-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .header-citas h2 {
+            font-size: 2rem;
+        }
+
+        .mis-citas-container {
+            margin-top: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mis-citas-container">
+
+    <div class="header-citas">
+        <h2>Mi Historial de Reparaciones</h2>
+        <p>Consulta y gestiona todas tus reparaciones registradas</p>
+    </div>
+
+    <!-- <a href="{% url 'agregar_historial' %}" class="btn-agregar">
+        <i class='bx bx-plus-circle'></i>
+        Agregar Reparación
+    </a> -->
+
+    {% if historial %}
+=======
+<link rel="stylesheet" href="{% static 'styles/historial.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="historial-container">
+    <h2>Mi Historial de Reparaciones</h2>
+    <a href="{% url 'agregar_historial' %}" class="btn btn-agregar">Agregar nuevo</a>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+    <ul class="historial-list">
+        {% for item in historial %}
+            <li class="historial-item">
+                <div class="historial-header">
+                    <span class="historial-fecha"><strong>{{ item.fecha }}</strong></span>
+                    <span class="historial-taller"><strong>{{ item.taller }}</strong></span>
+                </div>
+<<<<<<< HEAD
+
+                <div class="historial-descripcion">{{ item.descripcion }}</div>
+
+                <div class="historial-actions">
+                    <a href="{% url 'editar_historial' item.pk %}" class="btn-editar">
+                        <i class='bx bx-edit'></i>
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_historial' item.pk %}" class="btn-eliminar">
+                        <i class='bx bx-trash'></i>
+                        Eliminar
+                    </a>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <div class="historial-empty">
+            <i class='bx bx-file-find' style="font-size: 5rem; display:block; margin-bottom:20px;"></i>
+            No tienes reparaciones registradas aún.
+        </div>
+    {% endif %}
+=======
+                <div class="historial-descripcion">{{ item.descripcion }}</div>
+                <div class="historial-actions">
+                    <a href="{% url 'editar_historial' item.pk %}" class="btn btn-editar">Editar</a>
+                    <a href="{% url 'eliminar_historial' item.pk %}" class="btn btn-eliminar">Eliminar</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="historial-empty">No tienes reparaciones registradas aún.</li>
+        {% endfor %}
+    </ul>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+</div>
+{% endblock %}

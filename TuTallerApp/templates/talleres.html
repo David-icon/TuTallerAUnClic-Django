@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Talleres - Tu Taller a un Clic{% endblock %}
+
+{% block extra_css %}
+<<<<<<< HEAD
+<style>
+    .talleres-container {
+        max-width: 1400px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .titulo-seccion {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .subtitulo-seccion {
+        text-align: center;
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+        max-width: 1050px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* ... (resto del CSS se mantiene igual) ... */
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+    }
+
+    .card-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .card-img-placeholder {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .card-img-placeholder i {
+        font-size: 4rem;
+        color: #ccc;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .info-row i {
+        color: #667eea;
+        font-size: 1.1rem;
+        margin-top: 2px;
+        min-width: 18px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .card-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+
+    .btn-mas-info {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .btn-mas-info:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .no-result {
+        text-align: center;
+        padding: 80px 20px;
+        color: #999;
+        font-size: 1.3rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        /* AÑADIDO: Para centrar el mensaje de no resultados si solo hay uno */
+        grid-column: 1 / -1; 
+    }
+
+    .no-result i {
+        font-size: 5rem;
+        color: #ddd;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .cards-container {
+            /* Vuelve a 1fr para ocupar todo el ancho en móviles */
+            max-width: 100%;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .titulo-seccion {
+            font-size: 2rem;
+        }
+
+        .talleres-container {
+            margin-top: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="talleres-container">
+    <h1 class="titulo-seccion">Talleres Disponibles</h1>
+    <p class="subtitulo-seccion">Encuentra el taller perfecto para tu vehículo</p>
+
+    <div class="cards-container">
+        {% for taller in talleres %}
+        <div class="card">
+            {% if taller.imagen %}
+                <img src="{{ taller.imagen.url }}" alt="{{ taller.nombre }}" class="card-img">
+            {% else %}
+                <div class="card-img-placeholder">
+                    <i class='bx bx-wrench'></i>
+                </div>
+            {% endif %}
+            
+            <div class="card-body">
+                <h2 class="card-title">{{ taller.nombre }}</h2>
+                
+                <div class="card-info">
+                    <div class="info-row">
+                        <i class='bx bx-map'></i>
+                        <span>{{ taller.direccion }}</span>
+                    </div>
+                    <div class="info-row">
+                        <i class='bx bx-phone'></i>
+                        <span>{{ taller.telefono }}</span>
+                    </div>
+                    <div class="info-row">
+                        <i class='bx bx-time'></i>
+                        <span>{{ taller.hora_apertura|time:"H:i" }} - {{ taller.hora_cierre|time:"H:i" }}</span>
+                    </div>
+                </div>
+
+                <p class="card-description">{{ taller.descripcion|truncatewords:15 }}</p>
+                
+                <a href="{% url 'detalle_taller' taller.id %}" class="btn-mas-info">
+                    <i class='bx bx-info-circle'></i>
+                    Ver más información
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-result">
+            <i class='bx bx-wrench'></i>
+            <p>No hay talleres registrados aún.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+=======
+<link rel="stylesheet" href="{% static 'styles/talleres.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1 class="titulo-seccion">Talleres Disponibles</h1>
+
+<div class="cards-container">
+  {% for taller in talleres %}
+ <div class="card">
+    {% if taller.imagen %}
+        <img src="{{ taller.imagen.url }}" alt="{{ taller.nombre }}" class="card-img">
+    {% else %}
+        <div class="card-img-placeholder" style="background-color: #ddd; height: 200px; display: flex; align-items: center; justify-content: center;">
+            <span style="color: #666;">Sin imagen</span>
+        </div>
+    {% endif %}
+    <div class="card-body">
+        <h2 class="card-title">{{ taller.nombre }}</h2>
+        <p><strong>Dirección:</strong> {{ taller.direccion }}</p>
+        <p><strong>Teléfono:</strong> {{ taller.telefono }}</p>
+        <p>{{ taller.descripcion|truncatewords:5 }}</p>
+        <a href="{% url 'detalle_taller' taller.id %}" class="btn-mas-info">Ver más</a>
+    </div>
+</div>
+
+  {% empty %}
+    <p class="no-result">No hay talleres registrados aún.</p>
+  {% endfor %}
+</div>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+{% endblock %}

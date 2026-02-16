@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Agendar Cita{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/agendar_cita.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="form-container">
+    <h2>Agendar Cita</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Guardar Cita</button>
+    </form>
+  </div>
+{% endblock %}

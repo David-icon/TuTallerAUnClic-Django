@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Eliminar Reparación</h2>
+<p>¿Estás seguro de que quieres eliminar este registro?</p>
+<ul>
+    <li><strong>Fecha:</strong> {{ historial.fecha }}</li>
+    <li><strong>Descripción:</strong> {{ historial.descripcion }}</li>
+    <!-- Agrega más campos si lo necesitas -->
+</ul>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'historial' %}" class="btn" style="background:#aaa;">Cancelar</a>
+</form>
+{% endblock %}

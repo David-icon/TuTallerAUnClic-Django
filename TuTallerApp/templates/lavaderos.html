@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<<<<<<< HEAD
+{% block title %}Lavaderos - Tu Taller a un Clic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .lavaderos-container {
+        max-width: 1400px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .titulo-seccion {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .subtitulo-seccion {
+        text-align: center;
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+    }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+    justify-items: center;
+}
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(79, 172, 254, 0.2);
+    }
+
+    .card-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .card-img-placeholder {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0097a7;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .card-img-placeholder i {
+        font-size: 4rem;
+        color: #4dd0e1;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .info-row i {
+        color: #4facfe;
+        font-size: 1.1rem;
+        margin-top: 2px;
+        min-width: 18px;
+    }
+
+    .card-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+
+    .btn-mas-info {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .btn-mas-info:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        color: white;
+    }
+
+    .no-result {
+        text-align: center;
+        padding: 80px 20px;
+        color: #999;
+        font-size: 1.3rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .no-result i {
+        font-size: 5rem;
+        color: #ddd;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .cards-container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .titulo-seccion {
+            font-size: 2rem;
+        }
+
+        .lavaderos-container {
+            margin-top: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lavaderos-container">
+    <h1 class="titulo-seccion">Lavaderos Disponibles</h1>
+    <p class="subtitulo-seccion">Mantén tu vehículo impecable con nuestros lavaderos</p>
+
+    <div class="cards-container">
+        {% for lavadero in lavaderos %}
+        <div class="card">
+            {% if lavadero.imagen %}
+                <img src="{{ lavadero.imagen.url }}" alt="{{ lavadero.nombre }}" class="card-img">
+            {% else %}
+                <div class="card-img-placeholder">
+                    <i class='bx bx-car-wash'></i>
+                </div>
+            {% endif %}
+            
+            <div class="card-body">
+                <h2 class="card-title">{{ lavadero.nombre }}</h2>
+                
+                <div class="card-info">
+                    <div class="info-row">
+                        <i class='bx bx-map'></i>
+                        <span>{{ lavadero.direccion }}</span>
+                    </div>
+                    <div class="info-row">
+                        <i class='bx bx-phone'></i>
+                        <span>{{ lavadero.telefono }}</span>
+                    </div>
+                    <div class="info-row">
+                        <i class='bx bx-time'></i>
+                        <span>{{ lavadero.hora_apertura|time:"H:i" }} - {{ lavadero.hora_cierre|time:"H:i" }}</span>
+                    </div>
+                </div>
+
+                <p class="card-description">{{ lavadero.descripcion|truncatewords:15 }}</p>
+                
+                <a href="{% url 'detalle_lavadero' lavadero.id %}" class="btn-mas-info">
+                    <i class='bx bx-info-circle'></i>
+                    Ver más información
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-result">
+            <i class='bx bx-car-wash'></i>
+            <p>No hay lavaderos registrados aún.</p>
+        </div>
+        {% endfor %}
+    </div>
+=======
+{% block title %} Lavaderos - Tu Taller a un Clic{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/lavaderos.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1 class="titulo-seccion">Lavaderos Disponibles</h1>
+
+<div class="cards-container">
+  {% for lavadero in lavaderos %}
+    <div class="card">
+        <img src="{{ lavadero.imagen.url }}" alt="{{ lavadero.nombre }}" class="card-img">
+      <div class="card-body">
+        <h2 class="card-title">{{ lavadero.nombre }}</h2>
+        <p><strong>Dirección:</strong> {{ lavadero.direccion }}</p>
+        <p><strong>Teléfono:</strong> {{ lavadero.telefono }}</p>
+         <p>{{ lavadero.descripcion|truncatewords:5 }}</p>
+         <a href="{% url 'detalle_lavadero' lavadero.id %}" class="btn-mas-info">Ver más</a>
+      </div>
+    </div>
+
+  {% empty %}
+    <p class="no-result">No hay lavaderos registrados aún.</p>
+  {% endfor %}
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+</div>
+{% endblock %}

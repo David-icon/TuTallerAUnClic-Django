@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<<<<<<< HEAD
+{% block title %}{{ taller.nombre }} | Tu Taller a un Clic{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===== PROMEDIO CON FONT AWESOME ===== */
+
+.promedio-fa {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.promedio-fa .fa-star {
+    font-size: 16px;
+}
+
+/* llenas */
+.promedio-fa .star-on {
+    color: #FFD700 !important;
+}
+
+/* vacías */
+.promedio-fa .star-off {
+    color: #6b7280 !important;
+}
+
+.promedio-fa .promedio-num {
+    margin-left: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ========================================================= */
+
+.detalle-wrapper {
+    max-width: 1100px;
+    margin: 120px auto 60px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    color: #ffffff;
+}
+
+/* =========================================================
+   PARTE SUPERIOR
+   ========================================================= */
+
+.detalle-top {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+}
+
+.detalle-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    background: #ddd;
+}
+
+.detalle-info h1 {
+    margin: 0 0 10px;
+    font-size: 2.2rem;
+}
+
+.detalle-info p {
+    margin: 6px 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.detalle-botones {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   SERVICIOS
+   ========================================================= */
+
+.servicios {
+    margin-top: 40px;
+}
+
+.servicios ul {
+    padding-left: 20px;
+}
+
+/* =========================================================
+   RESEÑAS
+   ========================================================= */
+
+.resenas {
+    margin-top: 40px;
+}
+
+.resena-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.resena-stars {
+    color: #FFD700;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+}
+
+.resena-user {
+    font-weight: 600;
+}
+
+.resena-fecha {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .detalle-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+<div class="detalle-wrapper">
+
+    <!-- ===== IMAGEN + INFO ===== -->
+    <div class="detalle-top">
+
+        {% if taller.imagen %}
+            <img src="{{ taller.imagen.url }}" class="detalle-img" alt="{{ taller.nombre }}">
+        {% else %}
+            <img src="{% static 'img/taller_default.jpg' %}" class="detalle-img">
+        {% endif %}
+
+        <div class="detalle-info">
+            <h1>{{ taller.nombre }}</h1>
+
+            {% if taller.direccion %}
+                <p><strong>📍 Dirección:</strong> {{ taller.direccion }}</p>
+            {% endif %}
+
+            {% if taller.telefono %}
+                <p><strong>📞 Teléfono:</strong> {{ taller.telefono }}</p>
+            {% endif %}
+
+            <div class="detalle-botones">
+                <a href="{% url 'agendar_cita' %}?tipo=taller&id={{ taller.id }}" class="btn btn-primary">
+                    Agendar cita
+                </a>
+                <a href="{% url 'talleres' %}" class="btn btn-secondary">
+                    ← Volver
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SERVICIOS ===== -->
+    {% if taller.descripcion %}
+    <div class="servicios">
+        <h2>🛠 Servicios</h2>
+
+        <ul>
+            {% for linea in taller.descripcion.splitlines %}
+                {% if linea %}
+                    <li>{{ linea }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ===== PROMEDIO DEL TALLER ===== -->
+{% if taller.puntaje %}
+<div class="promedio-fa">
+
+    {% for i in "12345"|make_list %}
+        {% if forloop.counter <= taller.puntaje|floatformat:0 %}
+            <i class="fa-solid fa-star star-on"></i>
+        {% else %}
+            <i class="fa-regular fa-star star-off"></i>
+        {% endif %}
+    {% endfor %}
+
+    <span class="promedio-num">
+        {{ taller.puntaje|floatformat:1 }}
+    </span>
+</div>
+{% endif %}
+
+
+    <!-- ===== RESEÑAS ===== -->
+    <div class="resenas">
+        <h2>⭐ Reseñas</h2>
+
+        {% if resenas %}
+            {% for r in resenas %}
+                <div class="resena-card">
+                    <div class="resena-user">
+                        {{ r.usuario.nombre|default:"Usuario" }}
+                    </div>
+
+                    <div class="resena-stars">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= r.calificacion %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <p>{{ r.comentario }}</p>
+                    <div class="resena-fecha">{{ r.fecha|date:"d/m/Y" }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="opacity:.7;">Aún no hay reseñas para este taller.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+
+{% endblock %}
+=======
+{% block title %}{{ taller.nombre }} | Taller - Tu Taller a un Clic{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/detalle_taller.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="detalle-taller-background">
+  <div class="detalle-taller-container">
+    <div class="detalle-taller-imgbox">
+      {% if taller.imagen %}
+        <img src="{{ taller.imagen.url }}" alt="{{ taller.nombre }}" class="detalle-taller-img">
+      {% else %}
+        <img src="{% static 'img/taller_default.jpg' %}" alt="Sin imagen" class="detalle-taller-img">
+      {% endif %}
+    </div>
+    <div class="detalle-taller-info">
+      <h1 class="detalle-taller-title">{{ taller.nombre }}</h1>
+      {% if taller.direccion %}
+        <p class="detalle-taller-linea"><strong>Dirección:</strong> {{ taller.direccion }}</p>
+      {% endif %}
+      {% if taller.telefono %}
+        <p class="detalle-taller-linea"><strong>Teléfono:</strong> {{ taller.telefono }}</p>
+      {% endif %}
+      
+      {% if taller.descripcion %}
+ <ul class="descripcion-lista">
+  {% for linea in taller.descripcion.splitlines %}
+    {% if linea %}<li>{{ linea }}</li>{% endif %}
+  {% endfor %}
+</ul>
+      {% endif %}
+      
+      {% if taller.otro_dato %}
+        <div class="detalle-taller-adicional">
+          <h2>Información Adicional</h2>
+          <p>{{ taller.otro_dato }}</p>
+        </div>
+      {% endif %}
+     <a href="{% url 'talleres' %}" class="detalle-taller-btn-volver">← Volver a la lista</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+
+
+
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block body_class %}fondo_home{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="container-carrusel">
+
+        <div class="slider-wrapper">
+            <div class="slider">
+                <img id="slider-1" src="{% static 'img/carrusel_2.png' %}" alt="">
+                <img id="slider-2" src="{% static 'img/carrusel-1.png' %}" alt="">
+                <img id="slider-3" src="{% static 'img/carrusel-3.webp' %}" alt="">
+                <img id="slider-4" src="{% static 'img/carrusel-4.png' %}" alt="">
+                <img id="slider-5" src="{% static 'img/carrusel-5.png' %}" alt="">
+            </div>
+            <div class="slider-nav">
+                <a href="#slider-1"></a>
+                <a href="#slider-2"></a>
+                <a href="#slider-3"></a>
+                <a href="#slider-4"></a>
+                <a href="#slider-5"></a>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- cards -->
+
+    <div class="section-services">
+        <div class="titulo">
+            <h2>Servicios</h2>
+        </div>
+        <div class="body-cards">
+            <div class="cards-container">
+                <div class="box-card" style="--i:0">
+                    <i></i>
+                    <div class="card-content">
+                        <img src="{% static 'img/taller.jpg'%}">
+                        <h2>Talleres<br><span>Escoge el taller que mas te convenga ;)</span></h2>
+                        <a href="{% url 'talleres' %}">Ver mas</a>
+                    </div>
+                </div>
+                <div class="box-card" style="--i:1">
+                    <i></i>
+                    <div class="card-content">
+                        <img src="{% static 'img/lavadero.jpg'%}">
+                        <h2>lavaderos<br><span>busca el lavadero de tu preferencia :D</span></h2>
+                        <a href="{% url 'lavaderos' %}">Ver mas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- mapa -->
+
+<<<<<<< HEAD
+    <<div class="mapa-section">
+        <h2 id="ubicacion" class="mapa-titulo">MAPA</h2>
+        <div id="mapa" class="mapa"></div>
+    </div>
+    
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const map = L.map('mapa').setView([2.445, -76.614], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const iconTaller = L.icon({
+        iconUrl: "{% static 'img/tallerubi.webp' %}",
+        iconSize: [42, 42],        // tamaño realista
+        iconAnchor: [21, 42],      // punta del pin al suelo
+        popupAnchor: [0, -38],     // popup arriba
+    });
+
+    const iconLavadero = L.icon({
+        iconUrl: "{% static 'img/iconolavadero.jpg' %}",
+        iconSize: [42, 42],
+        iconAnchor: [21, 42],
+        popupAnchor: [0, -38]
+    });
+    const talleres = {{ talleres_json|safe }};
+    const lavaderos = {{ lavaderos_json|safe }};
+
+    talleres.forEach(t => {
+        if (t.latitud && t.longitud) {
+            L.marker([t.latitud, t.longitud], { icon: iconTaller })
+                .addTo(map)
+                .bindPopup(`
+                    <strong>🔧 ${t.nombre}</strong><br>
+                    ${t.direccion}<br>
+                    <a href="/infoTaller/${t.id}/">Ver detalles</a>
+                `);
+        }
+    });
+
+    lavaderos.forEach(l => {
+        if (l.latitud && l.longitud) {
+            L.marker([l.latitud, l.longitud], { icon: iconLavadero })
+                .addTo(map)
+                .bindPopup(`
+                    <strong>🚿 ${l.nombre}</strong><br>
+                    ${l.direccion}<br>
+                    <a href="/infoLavadero/${l.id}/">Ver detalles</a>
+                `);
+        }
+    });
+
+});
+</script>
+
+=======
+    <div class="mapa-section">
+        <h2 id="ubicacion" class="mapa-titulo">MAPA</h2>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.184772744718!2d-76.618139125878!3d2.445453797533473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30032939179839%3A0x26da7197666b2247!2sSupermotos%20La%204TA!5e0!3m2!1ses!2sco!4v1753214559613!5m2!1ses!2sco"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </div>
+
+</div>
+
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+{% endblock %}

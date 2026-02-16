@@ -1,0 +1,606 @@
+{% load static %}
+
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html lang="es">
+<head>
+
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+=======
+<html lang="en">
+<head>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- estilos -->
+    <link rel="stylesheet" href="{% static 'styles/base_style.css' %}">
+<<<<<<< HEAD
+    <link rel="stylesheet" href="{% static 'styles/home_style.css' %}">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=menu"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=logout" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+=======
+    <link rel="stylesheet" href="{% static 'styles/home_style.css' %}"> <!--home -->
+    {% block extra_css %}{% endblock %}
+    <!-- iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=menu"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=logout" />
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+    <script src="https://kit.fontawesome.com/6c796fb674.js" crossorigin="anonymous"></script>
+
+    <!-- favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}">
+
+    <title>Tu Taller A Un Clic</title>
+<<<<<<< HEAD
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+=======
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    <header class="header">
+<<<<<<< HEAD
+        <a href="{% url 'home' %}">
+=======
+
+        <a href="#">
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+            <img src="{% static 'img/logo2.png' %}" alt="Logo" class="logo">
+        </a>
+
+        <input type="checkbox" id="check" class="check">
+        <label for="check" class="icons">
+<<<<<<< HEAD
+            <i class='bx bx-menu' id="menu-icon"></i> 
+            <i class='bx bx-x' id="close-icon"></i> 
+        </label>
+
+        <nav class="nav">
+            {% if user.is_authenticated and user.es_proveedor %}
+                <!-- ✅ NAVBAR PARA PROVEEDORES -->
+                <a href="{% url 'perfil_proveedor' %}" class="nav-link" style="--i:0;">
+                    Mi Negocio
+                </a>
+                <a href="{% url 'citas_proveedor' %}" class="nav-link" style="--i:1;">
+                    Citas
+                </a>
+            {% else %}
+                <!-- NAVBAR PARA USUARIOS -->
+                <a href="{% url 'home' %}" class="nav-link" style="--i:0;">Inicio</a>
+                <a href="{% url 'talleres' %}" class="nav-link" style="--i:1;">Talleres</a>
+                <a href="{% url 'lavaderos' %}" class="nav-link" style="--i:2;">Lavaderos</a>
+                <a href="{% url 'mapa' %}" class="nav-link" style="--i:2;">Mapa</a>
+                <a href="{% url 'juego' %}" class="nav-link" style="--i:4;">Entretenimiento</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'historial' %}" class="nav-link" style="--i:5;">Mi Historial</a>
+                    <a href="{% url 'mis_citas' %}" class="nav-link" style="--i:6;">Mis citas</a>
+                {% endif %}
+=======
+            <i class='bxr  bx-menu-close' id="menu-icon"></i> 
+            <i class='bxr  bx-x' id="close-icon"></i> 
+        </label>
+
+        <nav class="nav">
+            <a href="{% url 'home' %}" class="nav-link" style="--i:0;">Inicio</a>
+            <a href="{% url 'talleres' %}" class="nav-link" style="--i:1;">Talleres</a>
+            <a href="{% url 'lavaderos' %}" class="nav-link" style="--i:2;">Lavaderos</a>
+            <a href="#ubicacion" class="nav-link" style="--i:3;">Mapa</a>
+            <a href="{% url 'juego' %}" class="nav-link" style="--i:4;">Entretenimiento</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'historial' %}" class="nav-link" style="--i:5;">Historial</a>
+            <a href="{% url 'agendar_cita' %}" class="nav-link" style="--i:6;">Agendar cita</a>
+            <a href="{% url 'mis_citas' %}" class="nav-link" style="--i:7;">Mis citas</a>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+            {% endif %}
+        </nav>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+            <div class="navlog">
+<<<<<<< HEAD
+                <div class="perfil-dropdown">
+                    <button class="perfil-btn" onclick="togglePerfilMenu()">
+                        <div class="perfil-avatar">
+                            {{ user.nombre.0|upper }}
+                        </div>
+                        <div class="perfil-info">
+                            <span class="perfil-nombre">{{ user.nombre }}</span>
+                            <span class="perfil-rol">{{ user.get_rol_display }}</span>
+                        </div>
+                        <i class='bx bx-chevron-down'></i>
+                    </button>
+                    
+                    <div class="perfil-menu" id="perfilMenu">
+                        <div class="perfil-menu-header">
+                            <div class="perfil-avatar-large">
+                                {{ user.nombre.0|upper }}
+                            </div>
+                            <div>
+                                <strong>{{ user.nombre }}</strong>
+                                <p>{{ user.email }}</p>
+                            </div>
+                        </div>
+                        <div class="perfil-menu-divider"></div>
+                        <a href="#" onclick="abrirModalPerfil(); return false;" class="perfil-menu-item">
+                            <i class='bx bx-edit'></i>
+                            <span>Editar datos</span>
+                        </a>
+                        <a href="{% url 'cambiar_password' %}" class="perfil-menu-item">
+                            <i class='bx bx-lock'></i>
+                            <span>Cambiar contraseña</span>
+                        </a>
+                        <div class="perfil-menu-divider"></div>
+                        <a href="{% url 'eliminar_cuenta' %}" class="perfil-menu-item danger">
+                            <i class='bx bx-trash'></i>
+                            <span>Eliminar cuenta</span>
+                        </a>
+                        <div class="perfil-menu-divider"></div>
+                        <a href="{% url 'logout' %}" class="perfil-menu-item">
+                            <i class='bx bx-log-out'></i>
+                            <span>Cerrar sesión</span>
+                        </a>
+                    </div>
+=======
+                <div class="bienvenida">
+                    <p>¡Bienvenido, {{ user.nombre }}!</p>
+                </div>
+                <a href="{% url 'logout' %}" class="logout-btn btn-i">Cerrar sesión</a>
+                <div class="logout-icon">
+                    <a href="{% url 'logout' %}" id="logout-icon">
+                        <span class="material-symbols-outlined">logout</span>
+                    </a>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+                </div>
+            </div>
+            {% else %}
+            <a href="{% url 'login' %}" class="login-btn btn-i">Acceder</a>
+<<<<<<< HEAD
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+=======
+            <!-- <a href="{% url 'login' %}" class="register-btn btn-i">Registrarse</a> -->
+            {% endif %}
+        </div>
+
+    </header>
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+        
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+    </main>
+
+    <footer class="footer">
+        <div class="grupo-1">
+            <div class="box">
+                <figure>
+                    <a href="{% url 'home' %}"><img src="{% static 'img/logo2.png' %}" alt="Logo"></a>
+                </figure>
+            </div>
+            <div class="box">
+                <h2>Sobre nosotros</h2>
+                <p>Tu taller a un clic es una plataforma que conecta a usuarios con talleres de reparación y mantenimiento de vehículos de manera rápida y sencilla.</p>
+            </div>
+            <div class="box">
+                <h2>Síguenos</h2>
+                <div class="redes">
+<<<<<<< HEAD
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+=======
+                    <a href="" class=""><i class="fa-brands fa-facebook"></i></a>
+                    <a href="" class=""><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="" class=""><i class="fa-brands fa-instagram"></i></a>
+                    <a href="" class=""><i class="fa-brands fa-whatsapp"></i></a>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+                </div>
+            </div>
+        </div>
+        <div class="grupo-2">
+            <small>&copy; 2025 <b>Tu taller a un clic.</b> Todos los derechos reservados.</small>
+        </div>
+    </footer>
+
+<<<<<<< HEAD
+    <!-- ============================================
+         ESTILOS DEL MENÚ DE PERFIL Y MODAL
+    ============================================ -->
+    <style>
+
+        .mapa-section {
+              max-width: 1200px;
+              margin: 60px auto;
+              padding: 0 20px;
+        }
+
+        .mapa {
+             width: 100%;
+             height: 480px; /* 👈 tamaño */
+             border-radius: 18px;
+             overflow: hidden;
+             box-shadow: 0 15px 40px rgba(0,0,0,.35);
+        }
+
+
+
+
+        /* Estilos del menú de perfil */
+        .perfil-dropdown {
+            position: relative;
+        }
+
+        .perfil-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            padding: 8px 15px 8px 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .perfil-btn:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .perfil-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .perfil-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .perfil-nombre {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .perfil-rol {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .perfil-btn i {
+            color: #666;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .perfil-btn.active i {
+            transform: rotate(180deg);
+        }
+
+        .perfil-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            min-width: 280px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .perfil-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .perfil-menu-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .perfil-avatar-large {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .perfil-menu-header strong {
+            display: block;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .perfil-menu-header p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .perfil-menu-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 5px 0;
+        }
+
+        .perfil-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .perfil-menu-item:hover {
+            background: #f8f9fa;
+        }
+
+        .perfil-menu-item i {
+            font-size: 1.3rem;
+            color: #667eea;
+        }
+
+        .perfil-menu-item.danger i {
+            color: #ff5252;
+        }
+
+        .perfil-menu-item.danger:hover {
+            background: #ffebee;
+        }
+
+        @media (max-width: 768px) {
+            .perfil-info {
+                display: none;
+            }
+
+            .perfil-btn {
+                padding: 8px;
+            }
+        }
+
+    </style>
+
+    <div id="modalEditarPerfil" class="modal-perfil">
+        <div class="modal-perfil-content">
+            <div class="modal-perfil-header">
+                <h2><i class='bx bx-user-circle'></i> Editar Perfil</h2>
+                <button class="btn-close-modal" onclick="cerrarModalPerfil()">&times;</button>
+            </div>
+            
+            <form method="POST" action="{% url 'editar_perfil' %}" class="form-editar-perfil">
+                {% csrf_token %}
+                
+                <div class="form-group-modal">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" value="{{ user.nombre }}" required>
+                </div>
+
+                <div class="form-group-modal">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" value="{{ user.email }}" required>
+                </div>
+
+                <div class="form-group-modal">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" value="{{ user.telefono }}" required>
+                </div>
+
+                <div class="modal-perfil-actions">
+                    <button type="button" class="btn-cancelar-modal" onclick="cerrarModalPerfil()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar-modal">
+                        <i class='bx bx-save'></i> Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        /* Estilos del modal */
+        .modal-perfil {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-perfil.show {
+            display: flex;
+        }
+
+        .modal-perfil-content {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-perfil-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-perfil-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .form-editar-perfil {
+            padding: 30px;
+        }
+
+        .form-group-modal {
+            margin-bottom: 20px;
+        }
+
+        .form-group-modal label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group-modal input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group-modal input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-perfil-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-cancelar-modal,
+        .btn-guardar-modal {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-cancelar-modal {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .btn-cancelar-modal:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-guardar-modal {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-guardar-modal:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+
+    <!-- scripts -->
+    <script src="{% static 'scripts/home_scripts.js'%}"></script>
+    {% block extra_js %}{% endblock %}
+=======
+    <!-- scripts -->
+     <script src="{% static 'scripts/home_scripts.js'%}"></script>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+</body>
+</html>

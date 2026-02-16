@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mis Citas{% endblock %}
+
+{% block extra_css %}
+<<<<<<< HEAD
+<style>
+    .mis-citas-container {
+        max-width: 900px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .header-citas {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .header-citas h2 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 600;
+    }
+
+    .header-citas p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+
+    .citas-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .cita-item {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+    }
+
+    .cita-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .cita-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cita-negocio {
+        font-size: 1.3rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cita-detalles {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 0.95rem;
+        color: #666;
+    }
+
+    .cita-estado {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .cita-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-editar,
+    .btn-cancelar,
+    .btn-resena {
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-editar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-cancelar {
+        background: #e0e0e0;
+        color: #555;
+    }
+
+    .btn-cancelar:hover {
+        background: #ff5252;
+        color: white;
+    }
+
+    .btn-resena {
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        color: white;
+    }
+
+    .badge-resena {
+        padding: 8px 14px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .cita-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cita-actions {
+            width: 100%;
+        }
+
+        .btn-editar,
+        .btn-cancelar,
+        .btn-resena {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mis-citas-container">
+
+    <div class="header-citas">
+        <h2>📅 Mis Citas</h2>
+        <p>Gestiona tus citas agendadas</p>
+    </div>
+
+    {% if citas %}
+    <ul class="citas-list">
+        {% for cita in citas %}
+        <li class="cita-item">
+
+            <div class="cita-info">
+                <div class="cita-negocio">
+                    🔧 {{ cita.nombre_mostrar }}
+
+                </div>
+
+                <div class="cita-detalles">
+                    <span>📆 {{ cita.fecha|date:"d/m/Y" }}</span>
+                    <span>⏰ {{ cita.hora|time:"H:i" }}</span>
+                    <span class="cita-estado">
+                        {{ cita.get_estado_display }}
+                    </span>
+                </div>
+
+                {% if cita.descripcion %}
+                <small style="color:#999;">
+                    📝 {{ cita.descripcion|truncatewords:10 }}
+                </small>
+                {% endif %}
+            </div>
+
+            <div class="cita-actions">
+
+                {% if cita.estado == 'completada' %}
+                    {% if cita.resena %}
+                        <span class="badge-resena">
+                            ⭐ {{ cita.resena.calificacion }}/5
+                        </span>
+                    {% else %}
+                        <a href="{% url 'crear_resena' cita.id %}" class="btn-resena">
+                            ⭐ Reseña
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'editar_cita' cita.id %}" class="btn-editar">
+                        ✏️ Editar
+                    </a>
+                    <a href="{% url 'cancelar_cita' cita.id %}" class="btn-cancelar">
+                        ❌ Cancelar
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p style="text-align:center;color:#999;">No tienes citas registradas.</p>
+    {% endif %}
+
+</div>
+=======
+<link rel="stylesheet" href="{% static 'styles/mis_citas.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="mis-citas-container">
+    <h2>Mis Citas</h2>
+    <ul class="citas-list">
+      {% for cita in citas %}
+        <li class="cita-item">
+          <span class="cita-info">{{ cita.nombre_taller }} – {{ cita.fecha }} {{ cita.hora }}</span>
+          <div class="cita-actions">
+            <a href="{% url 'editar_cita' cita.id %}" class="btn-editar">Editar</a>
+            <a href="{% url 'cancelar_cita' cita.id %}" class="btn-cancelar">Cancelar</a>
+          </div>
+        </li>
+      {% empty %}
+        <li class="cita-empty">No tienes citas agendadas.</li>
+      {% endfor %}
+    </ul>
+  </div>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+{% endblock %}

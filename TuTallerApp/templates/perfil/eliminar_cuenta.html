@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .eliminar-cuenta-container {
+        max-width: 700px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .warning-header {
+        background: linear-gradient(135deg, #ff5252 0%, #f44336 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(244, 67, 54, 0.3);
+        text-align: center;
+    }
+
+    .warning-header i {
+        font-size: 4rem;
+        margin-bottom: 15px;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+
+    .warning-header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 600;
+    }
+
+    .warning-header p {
+        margin: 10px 0 0;
+        opacity: 0.95;
+        font-size: 1rem;
+    }
+
+    .warning-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .danger-info {
+        background: #fff3e0;
+        border-left: 4px solid #ff9800;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .danger-info h3 {
+        margin: 0 0 15px 0;
+        color: #e65100;
+        font-size: 1.2rem;
+    }
+
+    .danger-info ul {
+        margin: 0;
+        padding-left: 20px;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .danger-info li {
+        margin-bottom: 8px;
+    }
+
+    .error-message {
+        background: #ffebee;
+        border-left: 4px solid #f44336;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: #c62828;
+        font-weight: 500;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .form-group input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input[type="password"]:focus {
+        outline: none;
+        border-color: #ff5252;
+        box-shadow: 0 0 0 3px rgba(255, 82, 82, 0.1);
+    }
+
+    .checkbox-group {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .checkbox-group label {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        cursor: pointer;
+        font-weight: 500;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        margin-top: 2px;
+    }
+
+    .btn-actions {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-cancelar {
+        flex: 1;
+        padding: 15px;
+        background: #e0e0e0;
+        color: #666;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-cancelar:hover {
+        background: #d0d0d0;
+        transform: translateY(-2px);
+        color: #666;
+    }
+
+    .btn-eliminar {
+        flex: 1;
+        padding: 15px;
+        background: linear-gradient(135deg, #ff5252 0%, #f44336 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-eliminar:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(244, 67, 54, 0.5);
+    }
+
+    .btn-eliminar:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+        .warning-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .btn-actions {
+            flex-direction: column;
+        }
+
+        .eliminar-cuenta-container {
+            margin-top: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="eliminar-cuenta-container">
+    <div class="warning-header">
+        <i class='bx bx-error-circle'></i>
+        <h1>Eliminar Cuenta</h1>
+        <p>Esta acción es permanente e irreversible</p>
+    </div>
+
+    <div class="warning-card">
+        <div class="danger-info">
+            <h3><i class='bx bx-info-circle'></i> ¿Qué sucederá al eliminar tu cuenta?</h3>
+            <ul>
+                <li><strong>Perderás acceso a tu cuenta</strong> de forma permanente</li>
+                <li><strong>Se eliminarán todos tus datos personales</strong></li>
+                {% if user.es_proveedor %}
+                <li><strong>Tu negocio será eliminado</strong> y ya no será visible</li>
+                <li><strong>Se cancelarán todas las citas</strong> asociadas a tu negocio</li>
+                {% else %}
+                <li><strong>Se cancelarán tus citas</strong> agendadas</li>
+                <li><strong>Perderás tu historial</strong> de reparaciones</li>
+                {% endif %}
+                <li><strong>Esta acción NO se puede deshacer</strong></li>
+            </ul>
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            <i class='bx bx-error-circle'></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" id="formEliminarCuenta">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class='bx bx-lock'></i> Confirma tu contraseña para continuar
+                </label>
+                <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña actual" required>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="confirmacion" required>
+                    <span>
+                        Entiendo que esta acción es permanente y que perderé toda mi información.
+                        Confirmo que deseo eliminar mi cuenta.
+                    </span>
+                </label>
+            </div>
+
+            <div class="btn-actions">
+                <a href="javascript:history.back()" class="btn-cancelar">
+                    <i class='bx bx-x'></i>
+                    Cancelar
+                </a>
+                <button type="submit" class="btn-eliminar" id="btnEliminar" disabled>
+                    <i class='bx bx-trash'></i>
+                    Eliminar Cuenta Permanentemente
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Habilitar botón solo cuando se marque el checkbox
+    document.getElementById('confirmacion').addEventListener('change', function() {
+        document.getElementById('btnEliminar').disabled = !this.checked;
+    });
+
+    // Confirmación adicional antes de enviar
+    document.getElementById('formEliminarCuenta').addEventListener('submit', function(e) {
+        if (!confirm('¿Estás completamente seguro? Esta acción NO se puede deshacer.')) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

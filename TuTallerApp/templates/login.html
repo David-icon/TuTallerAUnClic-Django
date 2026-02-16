@@ -1,0 +1,205 @@
+{% extends 'base_2.html' %}
+
+{% block body_class %}fondo_login{% endblock %}
+
+{% block content %}
+<<<<<<< HEAD
+=======
+<!-- <h2>Iniciar sesión</h2>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Entrar</button>
+</form> -->
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+
+<div class="container">
+
+  <div class="curved-shape"></div>
+  <div class="curved-shape2"></div>
+
+<<<<<<< HEAD
+  <!-- ========================================
+       INICIO DE SESIÓN
+  ======================================== -->
+
+  <div class="form-box log">
+    <h2 class="animation" style="--D:0">Iniciar sesión</h2>
+=======
+  <!-- inicio de sesion -->
+
+  <div class="form-box log">
+    <h2 class="animation" style="--D:0">Iniciar sesion</h2>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+    <form method="POST" class="form-login">
+      {% csrf_token %}
+
+      <div class="input-box animation" style="--D:1">
+<<<<<<< HEAD
+        <input type="text" name="{{ login_form.username.name }}" id="{{ login_form.username.id_for_label }}" value="" class="form-control" placeholder=" " required>
+        <label for="{{ login_form.username.name }}">{{ login_form.username.label }}</label>
+=======
+        <input type="text" name="{{ login_form.username.name }}" id="{{ login_form.username.id_for_label }}" value="" class="form-control" placeholder="" required>
+        <label for="{{ login_form.username.name }}">{{ login_form.username.label }}</label>
+        <!-- {% if form.username.errors %}
+          <div class="error">{{ form.username.errors }}</div>
+        {% endif %} -->
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="input-box animation" style="--D:2">
+<<<<<<< HEAD
+        <input type="password" name="{{ login_form.password.name }}" id="{{ login_form.password.id_for_label }}" value="" class="form-control" placeholder=" " required>
+        <label for="{{ login_form.password.name }}">{{ login_form.password.label }}</label>
+=======
+        <input type="password" name="{{ login_form.password.name }}" id="{{ login_form.password.id_for_label }}" value="" class="form-control" placeholder="" required>
+        <label for="{{ login_form.password.name }}">{{ login_form.password.label }}</label>
+        <!-- {% if form.password.errors %}
+          <div class="error">{{ form.password.errors }}</div>
+        {% endif %} -->
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="input-box animation" style="--D:3">
+        <button type="submit" class="btn" name="login_submit">Entrar</button>
+      </div>
+
+<<<<<<< HEAD
+      <div class="forgot-password animation" style="--D:4">
+        <a href="{% url 'password_reset' %}" class="forgot-link">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <div class="regi-link animation" style="--D:5">
+        <p>¿No tienes cuenta? <a href="#" class="SignUpLink">Regístrate</a>
+=======
+      <div class="regi-link animation" style="--D:4">
+        <p>¿No tienes cuenta? <a href="#" class="SignUpLink">Registrate</a></p>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+      </div>
+    </form>
+  </div>
+
+  <div class="info-content log">
+    <h2 class="animation" style="--D:0">Bienvenido de nuevo</h2>
+    <p class="animation" style="--D:1">Un placer tenerte de vuelta. Inicia sesión para obtener nuestros servicios exclusivos.</p>
+  </div>
+
+<<<<<<< HEAD
+  <!-- ========================================
+       REGISTRO CON SELECTOR DE ROL
+  ======================================== -->
+=======
+  <!-- registrarse -->
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+
+  <div class="form-box register">
+    <h2 class="animation" style="--li:17">Registrarse</h2>
+    
+    <form method="POST" class="form-register">
+      {% csrf_token %}
+      {{ register_form.non_field_errors }}
+
+<<<<<<< HEAD
+      <!-- ✅ NUEVO: Selector de Rol -->
+      <div class="rol-selector animation" style="--li:18">
+        <label class="rol-label">Tipo de cuenta:</label>
+        <div class="rol-options">
+          {% for value, label in register_form.fields.rol.choices %}
+          <label class="rol-option">
+            <input type="radio" name="rol" value="{{ value }}" {% if forloop.first %}checked{% endif %} required>
+            <div class="rol-card">
+              <i class="fa-solid {% if value == 'usuario' %}fa-user{% else %}fa-store{% endif %}"></i>
+              <span class="rol-title">{{ label|slice:":10" }}</span>
+              <p class="rol-description">{{ label|slice:"13:" }}</p>
+            </div>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="input-box animation" style="--li:19">
+        <input type="text" name="{{ register_form.nombre.name }}" id="{{ register_form.nombre.id_for_label }}" value="" class="form-control" placeholder=" " required>
+=======
+      <div class="input-box animation" style="--li:18">
+        <input type="text" name="{{ register_form.nombre.name }}" id="{{ register_form.nombre.id_for_label }}" value="" class="form-control" placeholder="" required>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <label for="{{ register_form.nombre.id_for_label }}">{{ register_form.nombre.label }}</label>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+<<<<<<< HEAD
+      <div class="input-box animation" style="--li:20">
+        <input type="email" name="{{ register_form.email.name }}" id="{{ register_form.email.id_for_label }}" value="" class="form-control" placeholder=" " required>
+=======
+      <div class="input-box animation" style="--li:19">
+        <input type="email" name="{{ register_form.email.name }}" id="{{ register_form.email.id_for_label }}" value="" class="form-control" placeholder="" required>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <label for="{{ register_form.email.id_for_label }}">{{ register_form.email.label }}</label>
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+
+<<<<<<< HEAD
+      <div class="input-box animation" style="--li:21">
+        <input type="number" name="{{ register_form.telefono.name }}" id="{{ register_form.telefono.id_for_label }}" value="" class="form-control" placeholder=" " required>
+=======
+      <div class="input-box animation" style="--li:19">
+        <input type="number" name="{{ register_form.telefono.name }}" id="{{ register_form.telefono.id_for_label }}" value="" class="form-control" placeholder="" required>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <label for="{{ register_form.telefono.id_for_label }}">{{ register_form.telefono.label }}</label>
+        <i class="fa-solid fa-phone"></i>
+      </div>
+
+<<<<<<< HEAD
+      <div class="input-box animation" style="--li:22">
+        <input type="password" name="{{ register_form.password1.name }}" id="{{ register_form.password1.id_for_label }}" value="" class="form-control" placeholder=" " required>
+=======
+      <div class="input-box animation" style="--li:19">
+        <input type="password" name="{{ register_form.password1.name }}" id="{{ register_form.password1.id_for_label }}" value="" class="form-control" placeholder="" required>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <label for="{{ register_form.password1.id_for_label }}">{{ register_form.password1.label }}</label>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+<<<<<<< HEAD
+      <div class="input-box animation" style="--li:23">
+        <input type="password" name="{{ register_form.password2.name }}" id="{{ register_form.password2.id_for_label }}" value="" class="form-control" placeholder=" " required>
+=======
+      <div class="input-box animation" style="--li:19">
+        <input type="password" name="{{ register_form.password2.name }}" id="{{ register_form.password2.id_for_label }}" value="" class="form-control" placeholder="" required>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <label for="{{ register_form.password2.id_for_label }}">{{ register_form.password2.label }}</label>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+<<<<<<< HEAD
+      <div class="input-box animation" style="--li:24">
+        <button type="submit" class="btn" name="register_submit">Registrarse</button>
+      </div>
+
+      <div class="regi-link animation register-link-text" style="--li:25">
+=======
+      <div class="input-box animation" style="--li:20">
+        <button type="submit" class="btn" name="register_submit">Registrarse</button>
+      </div>
+
+      <div class="regi-link animation register-link-text" style="--li:21">
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+        <p>¿Ya tienes cuenta? <a href="#" class="SignInLink">Inicia sesión</a></p>
+      </div>
+    </form>
+  </div>
+
+  <div class="info-content register">
+    <h2 class="animation" style="--li:17 --S:0">Ven Con Nosotros</h2>
+<<<<<<< HEAD
+    <p class="animation" style="--li:18 --S:1">Será un placer tenerte aquí.</p>
+=======
+    <p class="animation" style="--li:18 --S:1">Sera un placer tenerte aqui.</p>
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+  </div>
+
+</div>
+
+{% endblock %}

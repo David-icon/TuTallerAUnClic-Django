@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .perfil-container {
+        max-width: 1200px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .perfil-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .perfil-header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 600;
+    }
+
+    .perfil-header p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+
+    .negocio-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .negocio-preview {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .negocio-imagen {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .negocio-imagen-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #999;
+    }
+
+    .negocio-info h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 2rem;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .info-item i {
+        font-size: 1.3rem;
+        color: #667eea;
+        margin-top: 3px;
+    }
+
+    .info-item-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-size: 1.1rem;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .descripcion-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .descripcion-box h3 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .descripcion-box p {
+        color: #666;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .btn-editar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-editar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        color: white;
+    }
+
+    .sin-negocio {
+        text-align: center;
+        padding: 60px 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .sin-negocio i {
+        font-size: 5rem;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+
+    .sin-negocio h2 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .sin-negocio p {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+
+    .btn-crear {
+        background: linear-gradient(135deg, #09438fff 0%, #0b68d3ff 100%);
+        color: white;
+        padding: 18px 50px;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(19, 3, 156, 0.4);
+    }
+
+    .btn-crear:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(9, 25, 167, 0.6);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .negocio-preview {
+            grid-template-columns: 1fr;
+        }
+        
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .perfil-header h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="perfil-container">
+    <div class="perfil-header">
+        <!-- <h1>Mi Negocio</h1> -->
+        <p>Administra la información de tu negocio que ven los clientes</p>
+    </div>
+
+    {% if negocio %}
+    <div class="negocio-card">
+        <div class="negocio-preview">
+            <div>
+                {% if negocio.imagen %}
+                    <img src="{{ negocio.imagen.url }}" alt="{{ negocio.nombre }}" class="negocio-imagen">
+                {% else %}
+                    <div class="negocio-imagen-placeholder">
+                        <i class='bx bx-image'></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="negocio-info">
+                <h2>{{ negocio.nombre }}</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class='bx bx-map'></i>
+                        <div class="info-item-content">
+                            <div class="info-label">Dirección</div>
+                            <div class="info-value">{{ negocio.direccion }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class='bx bx-phone'></i>
+                        <div class="info-item-content">
+                            <div class="info-label">Teléfono</div>
+                            <div class="info-value">{{ negocio.telefono }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class='bx bx-time'></i>
+                        <div class="info-item-content">
+                            <div class="info-label">Horario</div>
+                            <div class="info-value">{{ negocio.hora_apertura|time:"H:i" }} - {{ negocio.hora_cierre|time:"H:i" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class='bx bx-category'></i>
+                        <div class="info-item-content">
+                            <div class="info-label">Tipo</div>
+                            <div class="info-value">{{ tipo_negocio }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="descripcion-box">
+                    <h3><i class='bx bx-detail'></i> Descripción</h3>
+                    <p>{{ negocio.descripcion }}</p>
+                </div>
+            </div>
+
+            
+        </div>
+
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{% url 'editar_perfil_proveedor' %}" class="btn-editar">
+                <i class='bx bx-edit'></i>
+                Editar Información
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="sin-negocio">
+        <i class='bx bx-store-alt'></i>
+        <h2>Aún no has creado tu negocio</h2>
+        <p>Completa la información de tu taller o lavadero para que los clientes puedan encontrarte</p>
+        <a href="{% url 'crear_negocio' %}" class="btn-crear">
+            <i class='bx bx-plus-circle'></i>
+            Crear Mi Negocio
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

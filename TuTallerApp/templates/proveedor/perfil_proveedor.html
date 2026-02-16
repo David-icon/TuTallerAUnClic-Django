@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+.perfil-container {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 20px;
+}
+
+.perfil-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.negocio-card, .resenas-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.negocio-preview {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+}
+
+.negocio-imagen {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.descripcion-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.resena-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.resena-item:last-child {
+    border-bottom: none;
+}
+
+.resena-estrellas {
+    color: #facc15;
+    font-size: 18px;
+}
+
+.resena-comentario {
+    font-style: italic;
+    margin: 8px 0;
+}
+
+.resena-meta {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.promedio-box {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="perfil-container">
+
+    <div class="perfil-header">
+        <h1>Mi Negocio</h1>
+        <p>Información visible para los clientes</p>
+    </div>
+
+    {% if negocio %}
+    <div class="negocio-card">
+        <div class="negocio-preview">
+            <div>
+                {% if negocio.imagen %}
+                    <img src="{{ negocio.imagen.url }}" class="negocio-imagen">
+                {% endif %}
+            </div>
+
+            <div>
+                <h2>{{ negocio.nombre }}</h2>
+
+                <div class="info-grid">
+                    <div><strong>Dirección:</strong> {{ negocio.direccion }}</div>
+                    <div><strong>Teléfono:</strong> {{ negocio.telefono }}</div>
+                    <div><strong>Horario:</strong> {{ negocio.hora_apertura }} - {{ negocio.hora_cierre }}</div>
+                    <div><strong>Tipo:</strong> {{ tipo_negocio }}</div>
+                </div>
+
+                <div class="descripcion-box">
+                    <h3>Descripción</h3>
+                    <p>{{ negocio.descripcion }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if resenas %}
+    <div class="resenas-card">
+        <h2>Reseñas de clientes</h2>
+
+        {% if promedio %}
+        <div class="promedio-box">
+            ⭐ {{ promedio|floatformat:1 }} / 5 ({{ resenas|length }} reseñas)
+        </div>
+        {% endif %}
+
+        {% for r in resenas %}
+        <div class="resena-item">
+            <div class="resena-estrellas">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= r.calificacion %}
+                        ⭐
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <p class="resena-comentario">
+                “{{ r.comentario }}”
+            </p>
+
+            <div class="resena-meta">
+                — {{ r.usuario.username }} · {{ r.fecha|date:"d/m/Y" }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <p>No has creado tu negocio.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

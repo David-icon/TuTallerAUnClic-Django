@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Historial de Reparaciones{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles/agregar_historial.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<form method="post">
+    <h2>Agregar Reparación</h2>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Guardar</button>
+</form>
+{% endblock %}
+
+

@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-chart-line"></i> 
+                        Panel de Proveedor
+                    </h2>
+                    <p class="text-muted">Bienvenido, <strong>{{ request.user.nombre }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fa-solid fa-wrench"></i> Talleres
+                    </h5>
+                    <h2 class="display-4">{{ talleres.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fa-solid fa-car"></i> Lavaderos
+                    </h5>
+                    <h2 class="display-4">{{ lavaderos.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fa-solid fa-calendar-check"></i> Citas Pendientes
+                    </h5>
+                    <h2 class="display-4">{{ total_citas }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Acciones Rápidas</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'crear_negocio' %}" class="btn btn-primary btn-lg me-2">
+                        <i class="fa-solid fa-plus"></i> Crear Negocio
+                    </a>
+                    <a href="{% url 'gestionar_citas_proveedor' %}" class="btn btn-info btn-lg me-2">
+                        <i class="fa-solid fa-calendar"></i> Ver Citas
+                    </a>
+                    <a href="{% url 'historial' %}" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-history"></i> Historial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mis Talleres -->
+    {% if talleres %}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-wrench"></i> Mis Talleres
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for taller in talleres %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ taller.nombre }}</h5>
+                                    <p class="card-text">
+                                        <i class="fa-solid fa-location-dot"></i> {{ taller.direccion }}<br>
+                                        <i class="fa-solid fa-phone"></i> {{ taller.telefono }}<br>
+                                        <i class="fa-solid fa-clock"></i> {{ taller.hora_apertura }} - {{ taller.hora_cierre }}
+                                    </p>
+                                    <a href="{% url 'detalle_taller' taller.pk %}" class="btn btn-sm btn-outline-primary">
+                                        Ver Detalles
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Mis Lavaderos -->
+    {% if lavaderos %}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-car"></i> Mis Lavaderos
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for lavadero in lavaderos %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ lavadero.nombre }}</h5>
+                                    <p class="card-text">
+                                        <i class="fa-solid fa-location-dot"></i> {{ lavadero.direccion }}<br>
+                                        <i class="fa-solid fa-phone"></i> {{ lavadero.telefono }}<br>
+                                        <i class="fa-solid fa-clock"></i> {{ lavadero.hora_apertura }} - {{ lavadero.hora_cierre }}
+                                    </p>
+                                    <a href="{% url 'detalle_lavadero' lavadero.pk %}" class="btn btn-sm btn-outline-success">
+                                        Ver Detalles
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Citas Recientes -->
+    {% if citas_pendientes %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-calendar-check"></i> Citas Pendientes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Negocio</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cita in citas_pendientes|slice:":5" %}
+                                <tr>
+                                    <td>
+                                        {% if cita.usuario %}
+                                            {{ cita.usuario.nombre }}
+                                        {% else %}
+                                            {{ cita.nombre_usuario }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ cita.taller }}</td>
+                                    <td>{{ cita.fecha }}</td>
+                                    <td>{{ cita.hora }}</td>
+                                    <td>
+                                        <span class="badge bg-warning">{{ cita.get_estado_display }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="{% url 'gestionar_citas_proveedor' %}" class="btn btn-sm btn-outline-primary">
+                        Ver Todas las Citas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Mensaje si no hay negocios -->
+    {% if not talleres and not lavaderos %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info text-center">
+                <h4>
+                    <i class="fa-solid fa-info-circle"></i> 
+                    Aún no tienes negocios registrados
+                </h4>
+                <p>Comienza creando tu primer taller o lavadero</p>
+                <a href="{% url 'crear_negocio' %}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-plus"></i> Crear Mi Primer Negocio
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

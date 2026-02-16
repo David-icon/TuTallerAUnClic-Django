@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- estilos -->
+    <link rel="stylesheet" href="{% static 'styles/base_2_style.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/login_register_style.css' %}"> <!-- estilos para el login y registro -->
+    
+    <!-- iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=menu"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=logout" />
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6c796fb674.js" crossorigin="anonymous"></script>
+
+    <!-- favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16x16.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}">
+
+    <title>Tu taller a un clic</title>
+<<<<<<< HEAD
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+=======
+>>>>>>> 4cc0a66421101aae7c2dd4e38f43493505931efb
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+        
+    </main>
+
+    <!-- scripts -->
+    <script src="{% static 'scripts/login_register.js' %}"></script>
+</body>
+</html>
